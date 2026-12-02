@@ -48,6 +48,11 @@
       margin: 32px 0 12px;
       color: var(--accent);
     }
+    h3 {
+      font-size: 1.05rem;
+      margin: 20px 0 10px;
+      color: var(--accent);
+    }
     p, li { font-size: 1.02rem; }
     ul { padding-left: 1.25rem; }
     li { margin-bottom: 8px; }
@@ -61,7 +66,7 @@
       <p class="meta">
         <strong>SnapQuest: AI Object Hunt</strong><br />
         Effective date: November 24, 2026<br />
-        Last updated: November 26, 2026
+        Last updated: December 2, 2026
       </p>
 
       <p>
@@ -74,6 +79,10 @@
         By using SnapQuest: AI Object Hunt, you agree to this Privacy Policy.
         If you do not agree, please do not use the App.
       </p>
+      <p>
+        This Policy is intended to accurately describe the App’s privacy practices for Google Play,
+        including the Data safety section and third-party SDKs embedded in the App.
+      </p>
 
       <h2>1. Who this App is for</h2>
       <p>
@@ -82,19 +91,34 @@
         If you believe a child under 13 has provided personal information through the App,
         please contact us so we can take appropriate action.
       </p>
+      <p>
+        The App is <strong>not</strong> designed as a children’s app and is not enrolled in Google Play’s
+        Designed for Families program. Advertising and measurement partners (including Google AdMob and Meta)
+        may use advertising identifiers according to their policies and this App’s age designation on Google Play.
+      </p>
 
       <h2>2. Summary</h2>
       <ul>
         <li>The App shows <strong>advertisements</strong> through <strong>Google AdMob</strong> (interstitial and optional rewarded ads) and may use the device <strong>Advertising ID</strong>.</li>
+        <li>The App includes the <strong>Meta (Facebook) App Events SDK</strong> to automatically log <strong>App Install</strong> and <strong>App Launch</strong> events for analytics and advertising measurement. The App does <strong>not</strong> offer Facebook Login.</li>
         <li>Camera frames are processed <strong>on your device</strong> for gameplay and are <strong>not</strong> uploaded to our servers.</li>
         <li>Local game progress (scores, XP, achievements, settings) is stored <strong>on your device</strong>.</li>
         <li>Optional <strong>Google Play Games</strong> sign-in may send your Play Games identity and scores to Google for online leaderboards.</li>
         <li>We do <strong>not</strong> create SnapQuest: AI Object Hunt user accounts. Core gameplay works without signing in.</li>
+        <li>We do <strong>not</strong> sell your personal information.</li>
       </ul>
 
-      <h2>3. Information we process</h2>
+      <h2>3. Permissions the App may use</h2>
+      <ul>
+        <li><strong>Camera</strong> — required for live object-hunt gameplay (on-device detection).</li>
+        <li><strong>Internet</strong> — required for ads, optional Play Games features, and Meta App Events.</li>
+        <li><strong>Vibrate</strong> — optional haptic feedback during gameplay.</li>
+        <li><strong>Advertising ID (AD_ID)</strong> — used by advertising and measurement SDKs (Google AdMob and Meta) where available and permitted.</li>
+      </ul>
 
-      <h2 style="font-size:1.05rem;margin-top:20px;">3.1 Information processed only on your device</h2>
+      <h2>4. Information we process</h2>
+
+      <h3>4.1 Information processed only on your device</h3>
       <p>The App may store the following locally on your device (for example in app preferences):</p>
       <ul>
         <li>Gameplay stats such as high scores, match counts, accuracy, XP, level, and unlocked achievements</li>
@@ -106,16 +130,16 @@
         It is not transmitted by us to our own servers (we do not operate a SnapQuest: AI Object Hunt backend that stores your profile).
       </p>
 
-      <h2 style="font-size:1.05rem;margin-top:20px;">3.2 Camera</h2>
+      <h3>4.2 Camera</h3>
       <p>
         SnapQuest: AI Object Hunt requests camera permission so you can find real-world objects during gameplay.
         Camera frames are analyzed <strong>on-device</strong> using the App’s object-detection model.
         We do <strong>not</strong> save photos to your gallery for this purpose, and we do <strong>not</strong>
-        upload camera images or video to our servers.
+        upload camera images or video to our servers or to Meta/Google for gameplay detection.
         Ads are not shown during the live camera hunt.
       </p>
 
-      <h2 style="font-size:1.05rem;margin-top:20px;">3.3 Advertising (Google AdMob)</h2>
+      <h3>4.3 Advertising (Google AdMob)</h3>
       <p>
         The App uses <strong>Google AdMob</strong> to display ads, including:
       </p>
@@ -130,7 +154,8 @@
       <ul>
         <li>Device and app identifiers, including the Android <strong>Advertising ID</strong></li>
         <li>IP address and general device / network information</li>
-        <li>Ad interaction and performance data (for example impressions, clicks, and whether a rewarded ad was completed)</li>
+        <li>App interactions and ad interaction / performance data (for example impressions, clicks, and whether a rewarded ad was completed)</li>
+        <li>Diagnostic information related to ad and SDK performance</li>
         <li>Approximate location derived from IP address (not precise GPS collected by the App for ads)</li>
       </ul>
       <p>
@@ -146,7 +171,41 @@
         information.
       </p>
 
-      <h2 style="font-size:1.05rem;margin-top:20px;">3.4 Optional Google Play Games Services</h2>
+      <h3>4.4 Meta App Events (Facebook SDK)</h3>
+      <p>
+        The App includes the <strong>Meta (Facebook) SDK core module</strong> for <strong>App Events</strong> only.
+        The App does <strong>not</strong> include Facebook Login, does not post to Facebook on your behalf,
+        and does not require a Facebook account to play.
+      </p>
+      <p>
+        With automatic event logging enabled, Meta may receive events such as:
+      </p>
+      <ul>
+        <li><strong>App Install</strong> — when the App is first opened after installation</li>
+        <li><strong>App Launch</strong> — when the App is opened / started</li>
+      </ul>
+      <p>
+        In connection with these events and measurement, Meta may collect or receive information such as:
+      </p>
+      <ul>
+        <li><strong>App interactions</strong> (for example install and launch activity)</li>
+        <li><strong>Device or other IDs</strong>, including the Android <strong>Advertising ID</strong> when available (advertiser ID collection is enabled in the App)</li>
+        <li>Basic app / device / technical information needed to deliver and measure App Events</li>
+        <li>Limited diagnostic information related to Meta SDK operation (for example crash reporting for the SDK)</li>
+      </ul>
+      <p>
+        Meta uses this information for analytics, advertising measurement, and related Meta products according to Meta’s policies.
+        This data is transmitted to Meta; it is <strong>not</strong> processed only ephemerally on your device.
+        We do not operate a SnapQuest backend that stores Meta event data.
+      </p>
+      <p>
+        For more detail, see
+        <a href="https://www.facebook.com/privacy/policy/" rel="noopener noreferrer" target="_blank">Meta’s Privacy Policy</a>
+        and Meta’s information about
+        <a href="https://www.facebook.com/help/331509497253087" rel="noopener noreferrer" target="_blank">advertising preferences / controls</a>.
+      </p>
+
+      <h3>4.5 Optional Google Play Games Services</h3>
       <p>
         If you choose to use online leaderboards, you may sign in with your existing
         <strong>Google Play Games</strong> account. The App does not create its own accounts
@@ -167,34 +226,38 @@
         <a href="https://play.google.com/games/profile" rel="noopener noreferrer" target="_blank">Play Games profile</a> settings.
       </p>
 
-      <h2 style="font-size:1.05rem;margin-top:20px;">3.5 Score sharing (optional, user-initiated)</h2>
+      <h3>4.6 Score sharing (optional, user-initiated)</h3>
       <p>
         If you use the share feature, the App opens your device’s share sheet with a text summary of your score.
         You choose where to send it. We do not control third-party apps you share to.
       </p>
 
-      <h2 style="font-size:1.05rem;margin-top:20px;">3.6 Information we do not collect in this version</h2>
+      <h3>4.7 Information we do not collect in this version</h3>
       <ul>
         <li>We do not collect precise GPS location for the App</li>
-        <li>We do not access your contacts, SMS, call logs, or files for gameplay</li>
+        <li>We do not access your contacts, SMS, call logs, or personal files for gameplay</li>
+        <li>We do not upload camera photos/videos from hunts to our servers</li>
         <li>We do not sell your personal information</li>
         <li>We do not operate our own user-account or advertising profile database for SnapQuest: AI Object Hunt</li>
+        <li>We do not use Facebook Login in the App</li>
       </ul>
 
-      <h2>4. How we use information</h2>
+      <h2>5. How we use information</h2>
       <p>Information described above is used to:</p>
       <ul>
         <li>Provide App functionality (gameplay, local progress, optional leaderboards)</li>
         <li>Support optional account-related Play Games features (sign-in identity)</li>
         <li>Allow Google Play Games Services to operate, including SDK diagnostics/analytics for service quality</li>
         <li>Show ads through Google AdMob and support optional rewarded in-game benefits</li>
+        <li>Measure installs, launches, and related app activity through Meta App Events for analytics and advertising measurement</li>
       </ul>
       <p>
-        Advertising-related processing (including use of the Advertising ID where applicable) is performed primarily by Google AdMob
-        and its partners according to their policies and your applicable privacy choices.
+        Advertising- and measurement-related processing (including use of the Advertising ID where applicable)
+        is performed primarily by <strong>Google AdMob</strong> and <strong>Meta</strong> (and their partners)
+        according to their policies and your applicable privacy choices.
       </p>
 
-      <h2>5. Sharing of information</h2>
+      <h2>6. Sharing of information</h2>
       <p>
         We do not sell personal information.
       </p>
@@ -207,38 +270,48 @@
         <strong>Google AdMob</strong> and advertising partners that Google works with, so ads can be served and measured.
       </p>
       <p>
+        When the App is installed or launched, App Events and related identifiers/technical data may be shared with
+        <strong>Meta Platforms</strong> for analytics and advertising measurement as described above.
+      </p>
+      <p>
         We may disclose information if required by law, regulation, legal process, or to protect rights, safety, and security.
       </p>
 
-      <h2>6. Data retention and deletion</h2>
+      <h2>7. Data retention and deletion</h2>
       <ul>
         <li><strong>On-device data:</strong> Local stats and settings remain on your device until you clear the App’s data or uninstall the App.</li>
         <li><strong>Play Games data:</strong> Data associated with Google Play Games (including leaderboard-related data) is managed by Google. You can review and delete Play Games–related data through your
           <a href="https://play.google.com/games/profile" rel="noopener noreferrer" target="_blank">Play Games profile</a>
           and/or
           <a href="https://myaccount.google.com" rel="noopener noreferrer" target="_blank">Google Account</a> settings.</li>
-        <li><strong>Advertising data:</strong> Ad-related data retained by Google is managed under Google’s privacy practices. You can also reset or limit your Advertising ID in Android system settings.</li>
+        <li><strong>Advertising data (Google):</strong> Ad-related data retained by Google is managed under Google’s privacy practices. You can also reset or limit your Advertising ID in Android system settings.</li>
+        <li><strong>Meta App Events data:</strong> Event and identifier data retained by Meta is managed under Meta’s privacy practices. You can use Meta’s privacy/ad settings and Android Advertising ID controls where available.</li>
       </ul>
       <p>
         To request help related to privacy or data handled by the App, contact us using the email below.
-        Because we do not operate our own user-account database, we cannot delete Google account, Play Games, or AdMob advertising data on Google’s behalf;
-        those requests must be handled through Google’s tools and your device settings.
+        Because we do not operate our own user-account database, we cannot delete Google account, Play Games, AdMob, or Meta data on those companies’ behalf;
+        those requests must be handled through their tools and your device settings.
       </p>
 
-      <h2>7. Security</h2>
+      <h2>8. Security</h2>
       <p>
-        Data transmitted through Google Play Games Services and Google advertising services is encrypted in transit (HTTPS),
-        according to Google’s service practices. No method of electronic storage or transmission is 100% secure,
-        but we take reasonable steps appropriate for an on-device game with Google Play and AdMob services.
+        Data transmitted through Google Play Games Services, Google advertising services, and Meta App Events
+        is encrypted in transit (HTTPS/TLS) according to those providers’ service practices.
+        No method of electronic storage or transmission is 100% secure,
+        but we take reasonable steps appropriate for an on-device game that uses Google Play, AdMob, and Meta SDKs.
       </p>
 
-      <h2>8. Third-party services</h2>
+      <h2>9. Third-party services</h2>
       <p>The App may use the following third-party services:</p>
       <ul>
         <li>
           <strong>Google AdMob (Google Mobile Ads)</strong> — interstitial and rewarded advertisements.
           See <a href="https://policies.google.com/privacy" rel="noopener noreferrer" target="_blank">Google Privacy Policy</a>
           and <a href="https://support.google.com/admob/answer/6128543" rel="noopener noreferrer" target="_blank">AdMob &amp; privacy</a>.
+        </li>
+        <li>
+          <strong>Meta App Events (Facebook SDK)</strong> — automatic App Install and App Launch logging for analytics and advertising measurement (no Facebook Login).
+          See <a href="https://www.facebook.com/privacy/policy/" rel="noopener noreferrer" target="_blank">Meta Privacy Policy</a>.
         </li>
         <li>
           <strong>Google Play Games Services</strong> — optional sign-in and leaderboards.
@@ -250,22 +323,33 @@
         </li>
       </ul>
 
-      <h2>9. Children’s privacy</h2>
+      <h2>10. Children’s privacy</h2>
       <p>
         The App is not directed to children under 13.
         We do not knowingly collect personal information from children under 13.
         The App is not designed as a children’s app under applicable children’s advertising rules;
-        ads are served through Google AdMob under Google’s policies for this App’s age designation on Google Play.
+        ads and measurement are served/handled through Google AdMob and Meta under those companies’ policies
+        for this App’s age designation on Google Play.
       </p>
 
-      <h2>10. International users</h2>
+      <h2>11. International users</h2>
       <p>
-        If you use Play Games features or view ads, Google may process information in accordance with Google’s privacy practices,
-        which may involve processing in different countries. Local on-device gameplay data remains on your device unless you use optional online features or system backup tools provided by your device/OS.
-        In some regions, Google may require consent or offer non-personalized ads depending on local law and Google’s requirements.
+        If you use Play Games features, view ads, or generate Meta App Events, Google and/or Meta may process information
+        in accordance with their privacy practices, which may involve processing in different countries.
+        Local on-device gameplay data remains on your device unless you use optional online features or system backup tools provided by your device/OS.
+        In some regions, Google and/or Meta may require consent, offer non-personalized ads, or limit certain processing depending on local law and their requirements.
       </p>
 
-      <h2>11. Changes to this Privacy Policy</h2>
+      <h2>12. Your choices and controls</h2>
+      <ul>
+        <li><strong>Camera:</strong> You can deny or revoke camera permission in Android system settings. Gameplay that requires the camera will not work without it.</li>
+        <li><strong>Advertising ID:</strong> You can reset or delete your Advertising ID and limit ad personalization in Android settings.</li>
+        <li><strong>Play Games:</strong> You can avoid signing in, or manage/delete related data via Google Play Games / Google Account settings.</li>
+        <li><strong>Local App data:</strong> Clear App storage or uninstall the App to remove on-device stats and settings.</li>
+        <li><strong>Meta / Google privacy tools:</strong> Use the privacy and advertising controls those companies provide.</li>
+      </ul>
+
+      <h2>13. Changes to this Privacy Policy</h2>
       <p>
         We may update this Privacy Policy from time to time.
         The “Last updated” date at the top will change when we do.
@@ -273,7 +357,7 @@
         Material changes may also be reflected in the Google Play Data safety section for the App.
       </p>
 
-      <h2>12. Contact us</h2>
+      <h2>14. Contact us</h2>
       <p>
         If you have questions about this Privacy Policy or the App’s privacy practices, contact:
       </p>
