@@ -40,6 +40,10 @@
       padding-top: 0.35rem;
       border-top: 1px solid var(--border);
     }
+    h3 {
+      font-size: 1.05rem;
+      margin: 1.25rem 0 0.5rem;
+    }
     p, li { font-size: 1rem; }
     ul { padding-left: 1.25rem; }
     li { margin: 0.35rem 0; }
@@ -50,7 +54,7 @@
   <main>
     <h1>Privacy Policy for TrikCut</h1>
     <p class="meta">
-      Effective date: December 10, 2026<br />
+      Effective date: December 14, 2026<br />
       App: TrikCut (Android)<br />
       Package name: com.gghushtipedia.trikcut<br />
       Developer: Aizaz Ali Shah
@@ -59,22 +63,25 @@
     <p>
       This Privacy Policy explains how TrikCut (“we,” “us,” or “the App”)
       handles information when you use our Android video editing application.
-      TrikCut is designed to edit videos primarily on your device.
+      TrikCut edits videos primarily on your device. Optional cloud AI features
+      (cloud text-to-speech and auto captions) send limited data over the
+      internet only when you choose those features.
     </p>
 
     <h2>1. Summary</h2>
     <ul>
       <li>TrikCut does <strong>not</strong> require an account or login.</li>
       <li>Your videos, audio, drafts, stickers, text overlays, and project files are stored <strong>on your device</strong>.</li>
-      <li>We do <strong>not</strong> upload your media to our servers for editing, storage, or sharing.</li>
+      <li>Core editing, preview, draft storage, export, offline TTS, dictation, voiceover recording, and remove-silence run <strong>on-device</strong>.</li>
+      <li>Optional <strong>Cloud TTS</strong> and <strong>Auto captions</strong> send text or extracted audio to our Cloudflare Worker, which forwards the request to <strong>Groq</strong> for AI processing. See Section 2.7.</li>
       <li>We do <strong>not</strong> currently use advertising SDKs, analytics SDKs, or crash-reporting SDKs in the App.</li>
-      <li>Optional microphone access is used only for speech-to-text dictation when you choose that feature.</li>
+      <li>Microphone access is used only for optional voiceover recording and speech-to-text dictation when you choose those features.</li>
       <li>Exported videos are saved to your device gallery at your request.</li>
     </ul>
 
     <h2>2. Information the App accesses or processes</h2>
 
-    <h3 style="font-size:1.05rem;margin:1.25rem 0 0.5rem;">2.1 Media you select (videos and audio)</h3>
+    <h3>2.1 Media you select (videos and audio)</h3>
     <p>
       When you create or edit a project, you may choose videos from your device
       (for example via the system photo picker) and import audio files
@@ -86,11 +93,11 @@
     <ul>
       <li>Video clips and related project settings (trim points, speed, filters, transitions, canvas/crop, transforms, volume)</li>
       <li>Text overlays, stickers/emoji overlays, and timing for those overlays</li>
-      <li>Background music or other audio you add</li>
+      <li>Background music, voiceovers, or other audio you add</li>
       <li>Thumbnails generated for draft previews</li>
     </ul>
 
-    <h3 style="font-size:1.05rem;margin:1.25rem 0 0.5rem;">2.2 Drafts and project data</h3>
+    <h3>2.2 Drafts and project data</h3>
     <p>
       TrikCut stores drafts and project files in the App’s private on-device
       storage (including project metadata, imported media copies, and
@@ -98,7 +105,7 @@
       uninstall the App (which typically removes App-private data).
     </p>
 
-    <h3 style="font-size:1.05rem;margin:1.25rem 0 0.5rem;">2.3 Exported videos</h3>
+    <h3>2.3 Exported videos</h3>
     <p>
       When you export, TrikCut renders a video on your device and saves the
       finished file to your gallery / MediaStore so you can view, share, or
@@ -107,31 +114,108 @@
       export.
     </p>
 
-    <h3 style="font-size:1.05rem;margin:1.25rem 0 0.5rem;">2.4 Microphone / speech dictation (optional)</h3>
+    <h3>2.4 Microphone / voiceover and speech dictation (optional)</h3>
     <p>
-      If you use speech-to-text dictation, TrikCut requests microphone permission
-      and uses the Android system speech recognition service available on your
-      device. Audio captured for dictation is used to convert speech into text
-      for your editing workflow (for example, creating or filling text).
+      If you record a voiceover or use speech-to-text dictation, TrikCut requests
+      microphone permission.
     </p>
+    <ul>
+      <li><strong>Voiceover</strong> — audio is recorded on your device and stored in the project’s local media for preview and export. It is not uploaded unless you later run Auto captions on that audio (see Section 2.7).</li>
+      <li><strong>Dictate</strong> — TrikCut uses the Android system speech recognition service available on your device. Audio captured for dictation is used to convert speech into text for your editing workflow.</li>
+    </ul>
     <p>
       Depending on your device, manufacturer, language pack, and Google / system
       settings, speech recognition may be performed on-device or by the system
       speech provider’s service. TrikCut does not operate its own speech cloud
-      and does not receive a separate copy of your audio beyond what is needed
-      to show the resulting text in the App. Please also review the privacy
-      terms of your device’s speech recognition provider (for example, Google
-      on many Android devices).
+      for dictation and does not receive a separate copy of your dictation audio
+      beyond what is needed to show the resulting text in the App. Please also
+      review the privacy terms of your device’s speech recognition provider
+      (for example, Google on many Android devices).
     </p>
 
-    <h3 style="font-size:1.05rem;margin:1.25rem 0 0.5rem;">2.5 Text-to-speech (optional)</h3>
+    <h3>2.5 Text-to-speech (optional)</h3>
+    <p>TrikCut offers two TTS modes you control in the editor:</p>
+    <ul>
+      <li><strong>Offline TTS</strong> — uses the Android system text-to-speech engine on your device. Processing depends on the TTS engine installed on your device. No cloud AI request is made.</li>
+      <li><strong>Cloud TTS</strong> — sends the text you choose to speak (and a selected voice) over the internet for synthesis. See Section 2.7.</li>
+    </ul>
+
+    <h3>2.6 On-device auto-edit (optional)</h3>
     <p>
-      If you use text-to-speech, TrikCut uses the Android system text-to-speech
-      engine to generate audio on your device for use in your project. Processing
-      depends on the TTS engine installed on your device.
+      Features such as remove-silence analyze audio locally on your device and
+      do not require internet or cloud AI credits.
     </p>
 
-    <h3 style="font-size:1.05rem;margin:1.25rem 0 0.5rem;">2.6 Information we do not collect</h3>
+    <h3>2.7 Optional cloud AI features (Cloudflare Worker + Groq)</h3>
+    <p>
+      When you use <strong>Cloud TTS</strong> (“Speak (Cloud)”) or
+      <strong>Auto captions</strong>, TrikCut needs an internet connection and
+      sends a request to our backend hosted on
+      <strong>Cloudflare Workers</strong>. That Worker holds the AI provider API
+      keys and forwards the request to <strong>Groq</strong> for processing.
+      Groq API keys are never embedded in the App.
+    </p>
+
+    <p><strong>What we send for Cloud TTS</strong></p>
+    <ul>
+      <li>The text you asked TrikCut to speak (split into short chunks as needed)</li>
+      <li>The voice you selected (for example Autumn, Diana, Hannah, Austin, Daniel, or Troy — Groq Orpheus-style voices)</li>
+      <li>A device identifier header used only for free daily credit / quota limits (see below)</li>
+    </ul>
+    <p>
+      The Worker returns synthesized speech audio (WAV), which TrikCut saves in
+      App cache / project media on your device for preview and export.
+    </p>
+
+    <p><strong>What we send for Auto captions</strong></p>
+    <ul>
+      <li>An audio-only extract of the source you chose (video soundtrack or voiceover / TTS lane) — video picture frames are stripped before upload</li>
+      <li>Optional language code and a short style/script hint (for example to keep Urdu in the correct script) when you select those options</li>
+      <li>The same device identifier header for credit / quota limits</li>
+    </ul>
+    <p>
+      The Worker returns word-level timestamps used to place caption overlays in
+      your project on-device. Temporary extracted audio files are deleted from
+      App cache after the request finishes.
+    </p>
+
+    <p><strong>Device identifier for AI credits</strong></p>
+    <p>
+      Cloud AI requests include an <code>X-Android-Id</code> header containing
+      your device’s Android ID (<code>Settings.Secure.ANDROID_ID</code>). We use
+      this only to enforce free daily AI credit / rate limits on the Worker. It
+      is not used to create an account, sell ads, or build a marketing profile.
+      Rewarded ads to unlock extra credits are not currently active in the App.
+    </p>
+
+    <p><strong>How Groq is used</strong></p>
+    <ul>
+      <li><strong>Cloud TTS</strong> — Groq speech synthesis (Orpheus voices) turns your text into spoken audio.</li>
+      <li><strong>Auto captions</strong> — Groq speech-to-text (Whisper) transcribes the uploaded audio and returns text with timing.</li>
+    </ul>
+    <p>
+      Groq processes these requests to provide the AI service. According to
+      Groq’s documentation, inference inputs/outputs are not retained by default
+      for model training, though limited temporary logging may occur for
+      reliability or abuse investigation unless a zero-data-retention setting
+      applies on the API account. Usage metadata without your content may also
+      be retained. Please review Groq’s own policies for the authoritative terms:
+    </p>
+    <ul>
+      <li><a href="https://groq.com/privacy-policy" rel="noopener noreferrer">Groq Privacy Policy</a></li>
+      <li><a href="https://console.groq.com/docs/your-data" rel="noopener noreferrer">Your Data in GroqCloud</a></li>
+    </ul>
+    <p>
+      Cloudflare provides the Worker hosting and network edge used to relay these
+      requests. Cloudflare’s processing of network traffic is described in
+      <a href="https://www.cloudflare.com/privacypolicy/" rel="noopener noreferrer">Cloudflare’s Privacy Policy</a>.
+    </p>
+    <p>
+      You can avoid cloud AI entirely by using Offline TTS, Dictate (system
+      speech), manual captions, and on-device editing tools.
+    </p>
+
+    <h3>2.8 Information we do not collect</h3>
     <p>TrikCut does not currently collect or require:</p>
     <ul>
       <li>Names, email addresses, or account credentials</li>
@@ -145,9 +229,9 @@
     <h2>3. Permissions</h2>
     <p>Depending on your Android version and the features you use, TrikCut may request or declare:</p>
     <ul>
-      <li><strong>Microphone</strong> — only for optional speech dictation.</li>
+      <li><strong>Internet / network state</strong> — required for optional Cloud TTS and Auto captions (and for system speech recognition on some devices when you use Dictate).</li>
+      <li><strong>Microphone</strong> — only for optional voiceover recording and speech dictation.</li>
       <li><strong>Storage / media access (legacy devices)</strong> — on older Android versions, limited write access may be used to save exported videos to the gallery.</li>
-      <li><strong>Internet</strong> — editing, draft storage, and export run on-device. On some devices, system speech recognition may use a network connection when you use dictation.</li>
     </ul>
     <p>
       Access to videos and audio is generally through Android’s system pickers /
@@ -162,18 +246,25 @@
       <li>Save and reopen drafts</li>
       <li>Generate overlays (text, stickers), filters, transitions, speed, audio mixing, and related edits</li>
       <li>Export finished videos to your gallery</li>
-      <li>Support optional dictation and text-to-speech features you initiate</li>
+      <li>Support optional dictation, voiceover, offline TTS, and on-device auto-edit features you initiate</li>
+    </ul>
+    <p>When you opt into cloud AI features, limited data is also used to:</p>
+    <ul>
+      <li>Synthesize speech from text you submit (Cloud TTS via Groq)</li>
+      <li>Transcribe audio you submit for timed captions (Auto captions via Groq Whisper)</li>
+      <li>Enforce free daily AI credit limits using the Android ID header on our Worker</li>
     </ul>
 
     <h2>5. Data sharing</h2>
     <p>
-      We do not sell your personal information. Because media editing and draft
-      storage happen on your device, we do not receive your project media on our
-      servers for those features.
+      We do not sell your personal information. Core media editing and draft
+      storage happen on your device. We do not operate a TrikCut cloud library
+      of your projects.
     </p>
     <p>Limited sharing can occur only in these situations:</p>
     <ul>
-      <li><strong>System providers you invoke</strong> — for example, Android speech recognition or TTS engines provided by Google or your device manufacturer when you use those optional features.</li>
+      <li><strong>Cloudflare + Groq (optional cloud AI)</strong> — when you use Cloud TTS or Auto captions, text or extracted audio (plus language/prompt options and the Android ID header) is sent to our Cloudflare Worker and processed by Groq as described in Section 2.7. Those providers process data under their own terms.</li>
+      <li><strong>System providers you invoke</strong> — for example, Android speech recognition or offline TTS engines provided by Google or your device manufacturer when you use those optional features.</li>
       <li><strong>You share an exported video yourself</strong> — if you send a finished video through another app (WhatsApp, Drive, email, social media, etc.), that app’s privacy policy applies.</li>
       <li><strong>Legal requirements</strong> — if we are legally required to disclose information, we will do so only as required by law.</li>
     </ul>
@@ -190,7 +281,9 @@
     <ul>
       <li>Drafts and imported media copies remain on your device until you delete the draft in the App or clear/uninstall the App.</li>
       <li>Exported videos remain in your gallery until you delete them.</li>
-      <li>Temporary cache files used during export or speech synthesis may be created locally and can be cleared by the system or when you clear App cache.</li>
+      <li>Temporary cache files used during export, cloud TTS download, caption audio extraction, or speech synthesis may be created locally and can be cleared by the system or when you clear App cache.</li>
+      <li>Cloud AI requests are processed to fulfill the feature you started. We do not maintain a user content library of your TTS text or caption audio on TrikCut servers beyond what is needed to complete the request and apply credit limits. Third-party retention (Cloudflare / Groq) is governed by those providers’ policies.</li>
+      <li>Android ID–based credit counters on the Worker are used only for quota enforcement and are not a user profile.</li>
     </ul>
 
     <h2>8. Children’s privacy</h2>
@@ -204,16 +297,22 @@
     <h2>9. Security</h2>
     <p>
       Media and drafts are stored in the App’s private storage on your device.
-      No method of electronic storage is 100% secure. You are responsible for
-      protecting access to your device (screen lock, accounts, and sharing of
-      exported files).
+      Cloud AI calls use HTTPS to our Worker. No method of electronic storage or
+      transmission is 100% secure. You are responsible for protecting access to
+      your device (screen lock, accounts, and sharing of exported files) and for
+      not submitting sensitive personal information in Cloud TTS text or audio
+      you choose to caption.
     </p>
 
     <h2>10. International users</h2>
     <p>
-      TrikCut processes data primarily on the device where the App is installed.
-      If system speech services process audio off-device, that processing may
-      occur in the locations used by that system provider.
+      TrikCut processes most data on the device where the App is installed.
+      Optional cloud AI requests are relayed through Cloudflare and processed by
+      Groq; that processing may occur in the locations used by those providers
+      (Groq indicates customer data related to its cloud services is handled in
+      facilities that may include the United States). System speech services, if
+      used off-device, may also process audio in locations used by that system
+      provider.
     </p>
 
     <h2>11. Changes to this policy</h2>
