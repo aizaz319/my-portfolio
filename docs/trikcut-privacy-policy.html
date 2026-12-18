@@ -54,7 +54,7 @@
   <main>
     <h1>Privacy Policy for TrikCut</h1>
     <p class="meta">
-      Effective date: December 14, 2026<br />
+      Effective date: December 18, 2026<br />
       App: TrikCut (Android)<br />
       Package name: com.gghushtipedia.trikcut<br />
       Developer: Aizaz Ali Shah
@@ -65,7 +65,9 @@
       handles information when you use our Android video editing application.
       TrikCut edits videos primarily on your device. Optional cloud AI features
       (cloud text-to-speech and auto captions) send limited data over the
-      internet only when you choose those features.
+      internet only when you choose those features. The App also shows
+      advertisements through <strong>Google AdMob</strong>, which may collect
+      certain device and usage information as described below.
     </p>
 
     <h2>1. Summary</h2>
@@ -74,7 +76,8 @@
       <li>Your videos, audio, drafts, stickers, text overlays, and project files are stored <strong>on your device</strong>.</li>
       <li>Core editing, preview, draft storage, export, offline TTS, dictation, voiceover recording, and remove-silence run <strong>on-device</strong>.</li>
       <li>Optional <strong>Cloud TTS</strong> and <strong>Auto captions</strong> send text or extracted audio to our Cloudflare Worker, which forwards the request to <strong>Groq</strong> for AI processing. See Section 2.7.</li>
-      <li>We do <strong>not</strong> currently use advertising SDKs, analytics SDKs, or crash-reporting SDKs in the App.</li>
+      <li>The App uses <strong>Google AdMob</strong> to show banner, interstitial, and rewarded ads (including ads you can watch to earn extra AI credits). See Section 2.8.</li>
+      <li>We do <strong>not</strong> currently use separate analytics or crash-reporting SDKs beyond what Google’s advertising libraries may include for ad delivery and measurement.</li>
       <li>Microphone access is used only for optional voiceover recording and speech-to-text dictation when you choose those features.</li>
       <li>Exported videos are saved to your device gallery at your request.</li>
     </ul>
@@ -183,9 +186,10 @@
     <p>
       Cloud AI requests include an <code>X-Android-Id</code> header containing
       your device’s Android ID (<code>Settings.Secure.ANDROID_ID</code>). We use
-      this only to enforce free daily AI credit / rate limits on the Worker. It
-      is not used to create an account, sell ads, or build a marketing profile.
-      Rewarded ads to unlock extra credits are not currently active in the App.
+      this only to enforce free daily AI credit / rate limits on the Worker and
+      to apply extra credits earned after you watch a rewarded ad. It is not used
+      to create an account or sell your personal information. This Android ID is
+      separate from the advertising ID that Google AdMob may use (see Section 2.8).
     </p>
 
     <p><strong>How Groq is used</strong></p>
@@ -215,21 +219,77 @@
       speech), manual captions, and on-device editing tools.
     </p>
 
-    <h3>2.8 Information we do not collect</h3>
+    <h3>2.8 Advertising (Google AdMob)</h3>
+    <p>
+      TrikCut uses <strong>Google AdMob</strong> (and related Google Mobile Ads
+      services) to display ads and to support the free App. Ad formats may
+      include:
+    </p>
+    <ul>
+      <li><strong>Banner ads</strong> — for example on the home screen</li>
+      <li><strong>Interstitial ads</strong> — full-screen ads that may appear after certain actions, such as a successful export</li>
+      <li><strong>Rewarded ads</strong> — optional video ads you can choose to watch to earn extra AI credits for Cloud TTS or Auto captions</li>
+    </ul>
+    <p>
+      When ads load or display, Google’s advertising SDK may collect or receive
+      information such as:
+    </p>
+    <ul>
+      <li>Device and app identifiers (including the Android Advertising ID, where available and not limited by your system settings)</li>
+      <li>IP address and approximate location derived from network information</li>
+      <li>Device type, operating system, app version, language, and similar technical details</li>
+      <li>Ad interaction and performance data (for example impressions, clicks, and whether a rewarded ad was completed)</li>
+      <li>Other information described in Google’s advertising and privacy documentation</li>
+    </ul>
+    <p>
+      This information is used by Google and its advertising partners to serve
+      ads, measure ad performance, limit how often you see the same ad, detect
+      fraud and abuse, and — depending on your region, consent choices, and
+      device settings — may be used to show more relevant ads. TrikCut does not
+      sell your personal information. We do not upload your project videos,
+      drafts, voiceovers, or cloud AI content to AdMob for advertising purposes.
+    </p>
+    <p>
+      On Android 13 and later, the App declares the advertising ID permission
+      (<code>com.google.android.gms.permission.AD_ID</code>) so AdMob can use the
+      advertising ID where permitted. You can often limit personalized
+      advertising in your device settings (for example by resetting or opting
+      out of the advertising ID / ads personalization in Google settings). In
+      regions where Google requires a consent / privacy message (such as the
+      EEA, UK, or Switzerland), your choices in that message control how ads
+      and related data are used where applicable.
+    </p>
+    <p>
+      For more detail on how Google uses data in connection with AdMob and
+      advertising, please review:
+    </p>
+    <ul>
+      <li><a href="https://policies.google.com/privacy" rel="noopener noreferrer">Google Privacy Policy</a></li>
+      <li><a href="https://support.google.com/admob/answer/6128543" rel="noopener noreferrer">AdMob &amp; privacy / how Google uses data collected by AdMob</a></li>
+      <li><a href="https://policies.google.com/technologies/ads" rel="noopener noreferrer">How Google uses information from sites or apps that use our services</a></li>
+    </ul>
+
+    <h3>2.9 Information we do not collect</h3>
     <p>TrikCut does not currently collect or require:</p>
     <ul>
       <li>Names, email addresses, or account credentials</li>
       <li>Payment or billing information inside the App</li>
-      <li>Precise location</li>
+      <li>Precise GPS location</li>
       <li>Contacts, call logs, or SMS</li>
-      <li>Advertising IDs for ad targeting</li>
-      <li>Analytics event streams or crash reports sent to us via third-party SDKs</li>
+      <li>A separate analytics or crash-reporting account that sends detailed usage logs to us outside of AdMob / Google advertising measurement</li>
     </ul>
+    <p>
+      Note: Google AdMob may process advertising identifiers and related
+      technical data as described in Section 2.8. Your optional cloud AI
+      requests may include an Android ID for credit limits as described in
+      Section 2.7.
+    </p>
 
     <h2>3. Permissions</h2>
     <p>Depending on your Android version and the features you use, TrikCut may request or declare:</p>
     <ul>
-      <li><strong>Internet / network state</strong> — required for optional Cloud TTS and Auto captions (and for system speech recognition on some devices when you use Dictate).</li>
+      <li><strong>Internet / network state</strong> — required for optional Cloud TTS and Auto captions, for loading and displaying ads via Google AdMob, and for system speech recognition on some devices when you use Dictate.</li>
+      <li><strong>Advertising ID (AD_ID)</strong> — declared so Google AdMob can use the device advertising identifier where allowed by your system settings and applicable law.</li>
       <li><strong>Microphone</strong> — only for optional voiceover recording and speech dictation.</li>
       <li><strong>Storage / media access (legacy devices)</strong> — on older Android versions, limited write access may be used to save exported videos to the gallery.</li>
     </ul>
@@ -252,7 +312,14 @@
     <ul>
       <li>Synthesize speech from text you submit (Cloud TTS via Groq)</li>
       <li>Transcribe audio you submit for timed captions (Auto captions via Groq Whisper)</li>
-      <li>Enforce free daily AI credit limits using the Android ID header on our Worker</li>
+      <li>Enforce free daily AI credit limits (and rewarded-ad credit grants) using the Android ID header on our Worker</li>
+    </ul>
+    <p>Advertising-related data processed via Google AdMob is used to:</p>
+    <ul>
+      <li>Show banner, interstitial, and rewarded ads in the App</li>
+      <li>Measure ad delivery and performance</li>
+      <li>Allow you to earn extra AI credits after completing a rewarded ad</li>
+      <li>Support fraud prevention and compliance with advertising partners’ policies</li>
     </ul>
 
     <h2>5. Data sharing</h2>
@@ -263,6 +330,7 @@
     </p>
     <p>Limited sharing can occur only in these situations:</p>
     <ul>
+      <li><strong>Google AdMob / Google advertising partners</strong> — when ads are requested or shown, Google and its partners may receive device, advertising, and ad-interaction data as described in Section 2.8 and in Google’s policies. Your project media is not shared with AdMob for ad targeting.</li>
       <li><strong>Cloudflare + Groq (optional cloud AI)</strong> — when you use Cloud TTS or Auto captions, text or extracted audio (plus language/prompt options and the Android ID header) is sent to our Cloudflare Worker and processed by Groq as described in Section 2.7. Those providers process data under their own terms.</li>
       <li><strong>System providers you invoke</strong> — for example, Android speech recognition or offline TTS engines provided by Google or your device manufacturer when you use those optional features.</li>
       <li><strong>You share an exported video yourself</strong> — if you send a finished video through another app (WhatsApp, Drive, email, social media, etc.), that app’s privacy policy applies.</li>
@@ -283,25 +351,28 @@
       <li>Exported videos remain in your gallery until you delete them.</li>
       <li>Temporary cache files used during export, cloud TTS download, caption audio extraction, or speech synthesis may be created locally and can be cleared by the system or when you clear App cache.</li>
       <li>Cloud AI requests are processed to fulfill the feature you started. We do not maintain a user content library of your TTS text or caption audio on TrikCut servers beyond what is needed to complete the request and apply credit limits. Third-party retention (Cloudflare / Groq) is governed by those providers’ policies.</li>
-      <li>Android ID–based credit counters on the Worker are used only for quota enforcement and are not a user profile.</li>
+      <li>Android ID–based credit counters on the Worker are used only for quota enforcement and are not a user marketing profile.</li>
+      <li>Advertising data collected by Google AdMob is retained according to Google’s policies. Uninstalling the App stops further ad requests from TrikCut; it does not delete historical ad data already held by Google.</li>
     </ul>
 
     <h2>8. Children’s privacy</h2>
     <p>
       TrikCut is a general-audience video editing tool and is not directed at
       children under 13. We do not knowingly collect personal information from
-      children. If you believe a child has provided personal information to us
-      through a channel we control, contact us and we will take appropriate steps.
+      children. Because the App includes advertising via Google AdMob, it is
+      intended for users who can use a general-audience app with ads. If you
+      believe a child has provided personal information to us through a channel
+      we control, contact us and we will take appropriate steps.
     </p>
 
     <h2>9. Security</h2>
     <p>
       Media and drafts are stored in the App’s private storage on your device.
-      Cloud AI calls use HTTPS to our Worker. No method of electronic storage or
-      transmission is 100% secure. You are responsible for protecting access to
-      your device (screen lock, accounts, and sharing of exported files) and for
-      not submitting sensitive personal information in Cloud TTS text or audio
-      you choose to caption.
+      Cloud AI calls and ad network requests use HTTPS. No method of electronic
+      storage or transmission is 100% secure. You are responsible for protecting
+      access to your device (screen lock, accounts, and sharing of exported
+      files) and for not submitting sensitive personal information in Cloud TTS
+      text or audio you choose to caption.
     </p>
 
     <h2>10. International users</h2>
@@ -310,9 +381,10 @@
       Optional cloud AI requests are relayed through Cloudflare and processed by
       Groq; that processing may occur in the locations used by those providers
       (Groq indicates customer data related to its cloud services is handled in
-      facilities that may include the United States). System speech services, if
-      used off-device, may also process audio in locations used by that system
-      provider.
+      facilities that may include the United States). Google AdMob and related
+      advertising services may also process data in locations used by Google
+      and its partners. System speech services, if used off-device, may process
+      audio in locations used by that system provider.
     </p>
 
     <h2>11. Changes to this policy</h2>
