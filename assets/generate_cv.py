@@ -154,6 +154,17 @@ def build():
     # ---- Experience ----
     pdf.section_title("Work Experience")
     pdf.job(
+        "Freelance Android & Web Developer (Self-Employed)",
+        "Independent  ·  Rawalpindi, Pakistan (Remote)",
+        "Jun 2024 – Present",
+        [
+            "Deliver Android, web, and WordPress solutions for freelance clients, from requirements through release and support.",
+            "Design, build, and publish personal Android apps on Google Play, including TrikCut (video editor) and SnapQuest (on-device AI object-detection game).",
+            "Build responsive, production-ready websites and backend features with Laravel/PHP and MySQL.",
+            "Use AI tools such as Cursor and Claude to speed up development, debugging, and delivery.",
+        ],
+    )
+    pdf.job(
         "Senior Android & WordPress Developer",
         "Niyel Technologies Ltd.  ·  Nicosia, Cyprus",
         "Apr 2022 – Feb 2024",
@@ -204,6 +215,8 @@ def build():
         "Kotlin, Jetpack Compose, Media3 (ExoPlayer/Transformer), Retrofit, WorkManager, AdMob",
         "https://play.google.com/store/apps/details?id=com.gghushtipedia.trikcut",
     )
+    if pdf.get_y() > 232:
+        pdf.add_page()
     pdf.project(
         "SnapQuest: AI Object Hunt",
         "Android · Google Play Store",
