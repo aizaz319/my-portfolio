@@ -4,7 +4,7 @@ from fpdf import FPDF
 
 ROOT = Path(r"c:\xampp\htdocs\my-portfolio")
 ASSETS = ROOT / "assets"
-OUT = ASSETS / "Aizaz-Ali-Shah-CV.pdf"
+OUT = ASSETS / "Aizaz-Ali-Shah-CV-1.pdf"
 PHOTO = ASSETS / "photo.jpg"
 
 # Colors matching portfolio
@@ -133,10 +133,11 @@ def build():
     pdf.set_text_color(200, 210, 208)
     contact = (
         "Rawalpindi, Pakistan  ·  +92 314 9461171  ·  aizaz319@gmail.com\n"
-        "LinkedIn: linkedin.com/in/aizaz-shah-8603211a3  ·  Portfolio project: apnashadihall.com"
+        "LinkedIn: https://www.linkedin.com/in/aizaz-shah-8603211a3/  ·  Portfolio Website: https://aizaz319.github.io/my-portfolio/"
     )
     pdf.set_xy(left, 26)
-    pdf.multi_cell(145, 4, contact)
+    pdf.set_font("Body", "", 7.6)
+    pdf.multi_cell(158, 4, contact, align="L")
 
     pdf.set_y(48)
 
@@ -144,7 +145,7 @@ def build():
     pdf.section_title("Professional Summary")
     pdf.body_text(
         "Dedicated Android and web developer focused on fast, scalable, and user-friendly products. "
-        "Delivered Android, Flutter, WordPress, and full-stack web projects for clients, with two personal "
+        "Delivered Android, Flutter, WordPress, and full-stack web projects for clients, with four personal "
         "Android apps live on the Google Play Store. Helps clients turn ideas into reliable digital solutions — "
         "mobile apps, responsive websites, or complete backend systems — using modern AI tools such as Cursor "
         "and Claude to move faster without sacrificing architecture or code quality."
@@ -194,13 +195,34 @@ def build():
         "https://www.apnashadihall.com/",
     )
     pdf.project(
+        "TrikCut — Video & Photo Editor",
+        "Android · Google Play Store",
+        "Full-featured mobile video editor with a multi-clip timeline: trim, speed, transitions, filters, chroma key, "
+        "picture-in-picture, text and sticker overlays, and voiceover, plus undo/redo and draft saving. AI auto-captions "
+        "and text-to-speech run through a Cloudflare Worker, with a credits system earned via "
+        "rewarded ads. Exports at 720p/1080p and 30/60 fps using Media3.",
+        "Kotlin, Jetpack Compose, Media3 (ExoPlayer/Transformer), Retrofit, WorkManager, AdMob",
+        "https://play.google.com/store/apps/details?id=com.gghushtipedia.trikcut",
+    )
+    pdf.project(
+        "SnapQuest: AI Object Hunt",
+        "Android · Google Play Store",
+        "Camera scavenger-hunt game where players find real-world objects, verified by real-time on-device YOLO "
+        "object detection (LiteRT/TFLite with GPU fallback). Includes difficulty levels, daily challenges, same-phone "
+        "versus mode, achievements, and Google Play Games leaderboards.",
+        "Kotlin, Jetpack Compose, CameraX, LiteRT (TFLite), YOLO, Play Games Services, AdMob",
+        "https://play.google.com/store/apps/details?id=com.gghushtipedia.snapquestai",
+    )
+    if pdf.get_y() > 245:
+        pdf.add_page()
+    pdf.project(
         "Quietify",
         "Android · Google Play Store",
         "Location-based Do Not Disturb automation. Users mark quiet zones on an interactive map; the app "
         "enables silent mode on entry and restores normal mode on exit, with foreground service and real-time "
         "location tracking (OSMDroid, FusedLocationProvider).",
         "Java, Android SDK, OSMDroid, Google Play Services, Foreground Service",
-        "play.google.com/store/apps/details?id=com.gghushtipedia.quietify",
+        "https://play.google.com/store/apps/details?id=com.gghushtipedia.quietify",
     )
     pdf.project(
         "Chhach Deals",
@@ -208,7 +230,7 @@ def build():
         "Marketplace app for buying and selling mobile devices — ad posting, buyer–seller connection, "
         "authentication, and messaging.",
         "Android, Java, Auth, Messaging",
-        "play.google.com/store/apps/details?id=com.chhachdeals.gghushtipedia",
+        "https://play.google.com/store/apps/details?id=com.chhachdeals.gghushtipedia",
     )
 
     # May need page 2
@@ -240,7 +262,7 @@ def build():
     # ---- Skills ----
     pdf.section_title("Skills")
     skills = [
-        ("Mobile", "Native Android (Java/Kotlin), Flutter, Jetpack Compose, Firebase, Retrofit, Room, Material Design, Play Store deployment"),
+        ("Mobile", "Native Android (Java/Kotlin), Flutter, Jetpack Compose, Firebase, Retrofit, Room, Material Design, Media3, CameraX, on-device ML (TensorFlow Lite/LiteRT), AdMob, Google Play Games Services, Play Store deployment"),
         ("Web & Backend", "Laravel, PHP, MySQL, HTML5, CSS3, JavaScript, Bootstrap, Blade, Tailwind, Alpine.js, REST APIs"),
         ("WordPress", "Custom themes & plugins, Elementor, custom post types, hooks/filters, responsive themes"),
         ("AI Tools", "Strong working knowledge of Cursor and Claude for accelerated development, debugging, and delivery"),
