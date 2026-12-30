@@ -54,7 +54,7 @@
   <main>
     <h1>Privacy Policy for TrikCut</h1>
     <p class="meta">
-      Effective date: December 18, 2026<br />
+      Effective date: December 30, 2026<br />
       App: TrikCut (Android)<br />
       Package name: com.gghushtipedia.trikcut<br />
       Developer: Aizaz Ali Shah
@@ -74,10 +74,10 @@
     <ul>
       <li>TrikCut does <strong>not</strong> require an account or login.</li>
       <li>Your videos, audio, drafts, stickers, text overlays, and project files are stored <strong>on your device</strong>.</li>
-      <li>Core editing, preview, draft storage, export, offline TTS, dictation, voiceover recording, and remove-silence run <strong>on-device</strong>.</li>
+      <li>Core editing, preview, draft storage, export, offline TTS, dictation, voiceover recording, remove-silence, and beauty effects (including finding faces) run <strong>on-device</strong>. See Section 2.10 for faces.</li>
       <li>Optional <strong>Cloud TTS</strong> and <strong>Auto captions</strong> send text or extracted audio to our Cloudflare Worker, which forwards the request to <strong>Groq</strong> for AI processing. See Section 2.7.</li>
       <li>The App uses <strong>Google AdMob</strong> to show banner, interstitial, and rewarded ads (including ads you can watch to earn extra AI credits). See Section 2.8.</li>
-      <li>We do <strong>not</strong> currently use separate analytics or crash-reporting SDKs beyond what Google’s advertising libraries may include for ad delivery and measurement.</li>
+      <li>We do <strong>not</strong> currently use separate analytics or crash-reporting SDKs beyond what Google’s advertising libraries may include for ad delivery and measurement, and the technical statistics of Google’s MediaPipe library (Section 2.10).</li>
       <li>Microphone access is used only for optional voiceover recording and speech-to-text dictation when you choose those features.</li>
       <li>Exported videos are saved to your device gallery at your request.</li>
     </ul>
@@ -291,7 +291,21 @@
       and Meta’s documentation on App Events / advertising measurement.
     </p>
 
-    <h3>2.10 Information we do not collect</h3>
+    <h3>2.10 Beauty tools and face points (optional)</h3>
+    <p>
+      The Beauty tool can reshape a face and add makeup. When you use one of
+      those effects, TrikCut finds the position of facial features (such as eyes,
+      lips, and the outline of the face) in the clips you chose. This runs
+      <strong>on your device</strong> with Google’s MediaPipe library.
+    </p>
+    <ul>
+      <li>Your photos, videos, and the face points are <strong>not sent</strong> to us or to anyone else for this feature.</li>
+      <li>Face points are used only to draw the effect. They are <strong>not</strong> used to recognize or identify a person.</li>
+      <li>Face points are saved in the App’s private storage next to the draft’s media, so the search runs once per clip. They are removed when you delete the draft or uninstall the App.</li>
+      <li>The MediaPipe library may send technical usage statistics to Google (such as the app’s package name and version, the task used, how many frames were processed, and how long that took). These statistics do not contain your pictures or face points. Google handles them under the <a href="https://policies.google.com/privacy">Google Privacy Policy</a>.</li>
+    </ul>
+
+    <h3>2.11 Information we do not collect</h3>
     <p>TrikCut does not currently collect or require:</p>
     <ul>
       <li>Names, email addresses, or account credentials</li>
@@ -354,6 +368,7 @@
     <ul>
       <li><strong>Google AdMob / Google advertising partners</strong> — when ads are requested or shown, Google and its partners may receive device, advertising, and ad-interaction data as described in Section 2.8 and in Google’s policies. Your project media is not shared with AdMob for ad targeting.</li>
       <li><strong>Cloudflare + Groq (optional cloud AI)</strong> — when you use Cloud TTS or Auto captions, text or extracted audio (plus language/prompt options and the Android ID header) is sent to our Cloudflare Worker and processed by Groq as described in Section 2.7. Those providers process data under their own terms.</li>
+      <li><strong>Google MediaPipe (optional beauty effects)</strong> — technical usage statistics as described in Section 2.10. Your media and face points are not included.</li>
       <li><strong>System providers you invoke</strong> — for example, Android speech recognition or offline TTS engines provided by Google or your device manufacturer when you use those optional features.</li>
       <li><strong>You share an exported video yourself</strong> — if you send a finished video through another app (WhatsApp, Drive, email, social media, etc.), that app’s privacy policy applies.</li>
       <li><strong>Legal requirements</strong> — if we are legally required to disclose information, we will do so only as required by law.</li>
